@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ciak in Chat | Montaggio video con il vibe coding</title>
+<meta name="claude:search" content="Landing page in italiano per Ciak in Chat, corso di montaggio video con il vibe coding di Rifrazione Studio. Stile liquid glass, con demo interattiva, tre piani di prezzo, programma e domande frequenti.">
+<meta name="description" content="Il corso di Rifrazione Studio per montare video descrivendo quello che vuoi a un assistente di programmazione.">
+<link rel="icon" href="brand/logo-ciak-in-chat.svg">
+<style>
+:root{--ink:#0b1020;--fog:#eef1f7;--coral:#ff6b5e;--wave:#2dd4bf;--deep:#0b6b62;--sky:#7cc4ff;--r:26px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{font:17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;background:var(--ink);color:#f3f5fb;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3{letter-spacing:-.03em;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(38px,6.4vw,62px);line-height:1.04}
+h2{font-size:clamp(30px,4.4vw,46px);text-align:center;margin-bottom:48px}
+h3{font-size:22px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.w{max-width:1128px;margin:auto;padding:0 20px}.n{max-width:872px}
+section{padding:112px 0;position:relative}
+.light{background:var(--fog);color:var(--ink)}
+.glow{isolation:isolate}
+.glow::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(40% 45% at 12% 25%,#ff6b5e55,transparent 70%),radial-gradient(42% 50% at 88% 40%,#2dd4bf44,transparent 70%),radial-gradient(50% 40% at 50% 92%,#7cc4ff33,transparent 70%)}
+
+/* liquid glass: solo sugli strati che galleggiano */
+.glass{position:relative;background:linear-gradient(145deg,#ffffff24,#ffffff0d 45%,#ffffff14);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);border:1px solid #ffffff2b;box-shadow:inset 0 1px 0 #ffffff55,inset 0 -1px 0 #ffffff14,0 20px 50px -20px #000a;border-radius:var(--r)}
+.glass::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(240px circle at var(--x,30%) var(--y,0%),#ffffff24,transparent 60%)}
+.light .glass{background:#ffffffb8;border-color:#fff;box-shadow:inset 0 1px 0 #fff,0 18px 44px -22px #0b102055}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 30px;border-radius:999px;border:1px solid #ffffff40;font-family:inherit;font-size:16px;font-weight:600;line-height:1;text-decoration:none;cursor:pointer;background:transparent;color:inherit;transition:transform .12s ease-out,filter .2s}
+.btn:active{transform:scale(.97)}.btn:hover{filter:brightness(1.08)}
+.btn.p{background:var(--coral);border-color:#ffffff66;color:var(--ink);box-shadow:inset 0 1px 0 #ffffff88,0 10px 30px -10px #ff6b5ecc}
+.btn.sm{min-height:44px;padding:0 18px;font-size:15px}
+.light .btn{border-color:#0b102040}
+
+nav{position:fixed;top:10px;left:0;right:0;z-index:20;padding:0 12px}
+nav .bar{max-width:1088px;margin:auto;height:64px;border-radius:999px;display:flex;align-items:center;justify-content:space-between;padding:0 10px 0 18px;background:#0b1020b3}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;white-space:nowrap}
+.brand img{width:30px;height:30px}
+.links{display:flex;gap:26px;font-size:15px}.links a{text-decoration:none;padding:10px 0}
+
+.hero{text-align:center;padding:136px 0 96px}
+.hero p.sub{max-width:620px;margin:22px auto 0;color:#cbd2e6;font-size:19px}
+.visual{margin:44px auto 0;max-width:980px;padding:10px;border-radius:34px}
+.visual img{display:block;width:100%;height:auto;border-radius:25px}
+.offer{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;max-width:720px;margin:26px auto 24px;text-align:left}
+.offer ul{display:grid;gap:10px;list-style:none}
+.offer li{padding:13px 18px;border-radius:18px}
+.offer li::before,.tick li::before{content:"✓";color:var(--wave);font-weight:700;margin-right:10px}
+.price{text-align:center;display:grid;place-content:center;padding:20px}
+.price b{font-size:64px;letter-spacing:-.04em;line-height:1}
+.price span{color:#cbd2e6;font-size:15px}
+.note{font-size:14px;color:#aab3cc;margin-top:14px}
+
+.nums{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;gap:20px}
+.nums b{display:block;font-size:40px;letter-spacing:-.03em;color:var(--deep)}
+.facts{padding:56px 0}
+
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{border:1px solid #ffffff24;border-radius:var(--r);padding:10px 10px 24px;background:#ffffff08}
+.light .card{background:#fff;border-color:#0b102014}
+.card img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px}
+.card h3{padding:20px 12px 6px}.card p{padding:0 12px}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}.split+.split{margin-top:112px}
+.split>*{min-width:0}
+.split h2{text-align:left;margin-bottom:18px;font-size:clamp(28px,3.4vw,40px)}
+.split img{display:block;width:100%;height:auto;border-radius:var(--r)}
+.rows{list-style:none}.rows li{padding:18px 0;border-bottom:1px solid #8886}
+
+/* demo */
+.demo{padding:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #0b102030;background:#fff;color:var(--ink);font-family:inherit;font-size:14px;font-weight:500;cursor:pointer;transition:transform .12s,background .2s}
+.chip:active{transform:scale(.96)}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff}
+.stage{margin:16px 0;background:var(--ink);border-radius:20px;height:290px;display:grid;place-items:center;overflow:hidden}
+.screen{position:relative;width:100%;height:240px;max-width:100%;border-radius:12px;overflow:hidden;transition:max-width .5s cubic-bezier(.2,.8,.2,1)}
+.screen img{width:100%;height:100%;object-fit:cover;border-radius:0}
+.cap{position:absolute;left:50%;bottom:14px;translate:-50% 8px;opacity:0;background:#0b1020e6;color:#fff;padding:6px 14px;border-radius:10px;font-weight:700;font-size:14px;white-space:nowrap;transition:.35s}
+.vert .screen{max-width:135px}.vert .cap{white-space:normal;width:118px;text-align:center;font-size:13px}.subs .cap{opacity:1;translate:-50% 0}
+.track{display:flex;gap:6px;height:34px}
+.track i{border-radius:8px;background:var(--wave);flex:3;transition:flex .5s cubic-bezier(.2,.8,.2,1),opacity .3s,margin .5s}
+.track i:nth-child(odd){background:var(--sky)}
+.track i.gap{background:repeating-linear-gradient(45deg,#0b102030 0 4px,transparent 4px 8px);flex:1.4}
+.cut .track i.gap{flex:0;opacity:0;margin-left:-6px}
+.say{font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:#0b10200d;border-radius:14px;padding:12px 14px;margin-top:14px;min-height:66px}
+
+.steps{list-style:none;counter-reset:s;display:grid;gap:12px}
+.steps li{counter-increment:s;border:1px solid #ffffff24;border-radius:20px;padding:20px 24px 20px 76px;position:relative;background:#ffffff08}
+.steps li::before{content:counter(s);position:absolute;left:22px;top:22px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--wave);color:var(--ink);font-weight:700}
+.steps b{display:block}.steps span{color:#cbd2e6}
+
+.checks{display:grid;grid-template-columns:1fr 1fr;background:#0b102018;gap:1px;border-radius:var(--r);overflow:hidden}
+.checks div{background:#fff;padding:28px 32px}.checks b{display:block}
+
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+.plan{padding:30px 26px;display:flex;flex-direction:column}
+.plan .amt{font-size:52px;font-weight:700;letter-spacing:-.04em;margin:10px 0 0}
+.plan ul{list-style:none;margin:20px 0 28px;flex:1}.plan li{padding:9px 0;border-bottom:1px solid #ffffff1f}
+.plan .btn{width:100%}
+.plan.top{border-color:var(--coral);box-shadow:inset 0 1px 0 #ffffff66,0 0 0 1px var(--coral),0 30px 60px -24px #ff6b5e99}
+.badge{font-size:13px;color:var(--wave);font-weight:600}
+
+.scroll{overflow-x:auto;padding-top:4px}
+table{width:100%;min-width:660px;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:18px 14px;border-bottom:1px solid #ffffff22}
+.us{background:#ff6b5e;color:var(--ink);border-color:#0b102022}thead .us{border-radius:18px 18px 0 0;text-align:center}
+.hint{display:none;font-size:14px;opacity:.7;text-align:center;margin-top:10px}
+
+details{border-top:1px solid #0b102025}details:last-of-type{border-bottom:1px solid #0b102025}
+summary{display:flex;align-items:center;gap:16px;padding:20px 0;cursor:pointer;list-style:none;font-size:19px}
+summary::-webkit-details-marker{display:none}
+summary b{width:40px;height:40px;flex:none;border:1px solid #0b102030;border-radius:50%;display:grid;place-items:center;font-size:15px}
+summary::after{content:"+";margin-left:auto;font-size:24px}details[open] summary::after{content:"−"}
+details p{padding:0 0 22px 56px}
+
+.end{text-align:center}.end p{max-width:520px;margin:-24px auto 34px;color:#cbd2e6}
+footer{border-top:1px solid #ffffff1f;padding:40px 0 100px;font-size:14px;color:#aab3cc}
+footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.float{position:fixed;right:18px;bottom:18px;z-index:15;opacity:0;visibility:hidden;translate:0 12px;transition:.25s}.float.on{opacity:1;visibility:visible;translate:0 0}
+dialog{margin:auto;width:min(420px,calc(100% - 32px));color:#fff;padding:30px;background:#141b31e6}
+dialog::backdrop{background:#0b102099;backdrop-filter:blur(6px)}
+dialog p{margin:12px 0 22px;color:#cbd2e6}
+
+@media(max-width:900px){.links{display:none}.plans,.g3{grid-template-columns:1fr;max-width:460px;margin-inline:auto}.split{grid-template-columns:1fr;gap:32px}}
+@media(max-width:760px){section{padding:64px 0}.hero{padding:104px 0 64px}.facts{padding:40px 0}.offer,.checks{grid-template-columns:1fr}.nums{grid-template-columns:1fr 1fr}.price{order:-1}.visual{padding:6px;border-radius:22px;margin-top:30px}.visual img{border-radius:16px}.hint{display:block}.brand span{font-size:15px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){.glass,nav .bar{background:#161d35!important;backdrop-filter:none!important}.light .glass{background:#fff!important}.glass::after{display:none}}
+</style>
+</head>
+<body>
+<nav aria-label="Principale"><div class="bar glass">
+  <a class="brand" href="#top"><img src="brand/logo-ciak-in-chat.svg" alt=""><span>Ciak in Chat</span></a>
+  <div class="links"><a href="#come">Come funziona</a><a href="#prezzi">Prezzi</a><a href="#faq">Domande</a></div>
+  <a class="btn p sm" href="#prezzi">Iscriviti</a>
+</div></nav>
+
+<main id="top">
+<section class="hero glow" id="hero"><div class="w">
+  <h1>Dillo in chat.<br>Guardalo montato.</h1>
+  <p class="sub">Il corso di montaggio video con il vibe coding. Scrivi in italiano cosa vuoi, l'assistente scrive il codice, tu controlli il risultato.</p>
+  <div class="visual glass"><img src="img/hero.webp" width="1672" height="941" alt="Illustrazione: una chat accanto a un'anteprima video e a una timeline colorata"></div>
+  <div class="offer">
+    <ul><li class="glass">6 moduli e 3 progetti completi</li><li class="glass">Libreria di richieste da copiare</li><li class="glass">Nessuna esperienza di codice richiesta</li></ul>
+    <div class="price glass"><span>Piano Montaggio</span><b>179 €</b><span>pagamento unico</span></div>
+  </div>
+  <a class="btn p" href="#prezzi">Scegli il tuo piano</a>
+</div></section>
+
+<section class="light facts" aria-label="Il corso in numeri"><div class="w"><div class="nums">
+  <div><b>6</b>moduli</div><div><b>3</b>progetti da pubblicare</div><div><b>3</b>formati: 9:16, 1:1, 16:9</div><div><b>0</b>righe di codice da sapere prima</div>
+</div></div></section>
+
+<section><div class="w"><h2>Tre video che saprai produrre</h2><div class="g3">
+  <article class="card"><img src="img/format-1.webp" loading="lazy" alt="Barista che versa il latte in una tazza"><h3>Reel con sottotitoli</h3><p>Togli le pause, aggiungi il testo a tempo con la voce ed esporti in verticale.</p></article>
+  <article class="card"><img src="img/format-2.webp" loading="lazy" alt="Persona che corre sul lungomare all'alba"><h3>Spot di prodotto</h3><p>Titoli animati, musica e taglio sul ritmo, con i tuoi colori.</p></article>
+  <article class="card"><img src="img/format-3.webp" loading="lazy" alt="Mani che modellano un vaso al tornio"><h3>Serie settimanale</h3><p>Un modello solo: cambi clip e testi e rigeneri la puntata.</p></article>
+</div><p class="note" style="text-align:center">Immagini illustrative generate con l'IA.</p></div></section>
+
+<section class="light"><div class="w">
+  <div class="split">
+    <div><h2>Provalo: chiedi una modifica</h2><p><strong>Tocca una richiesta e guarda cosa cambia.</strong> Nel corso le scrivi a parole tue, e impari a correggere quando l'assistente sbaglia.</p><p class="note" style="color:#48506a">È una simulazione: qui non gira nessun assistente.</p></div>
+    <div class="demo glass" id="demo">
+      <div class="chips" role="group" aria-label="Richieste di esempio">
+        <button class="chip" aria-pressed="false" data-k="cut" data-t="Togli le pause più lunghe di mezzo secondo.">Taglia le pause</button>
+        <button class="chip" aria-pressed="false" data-k="subs" data-t="Aggiungi sottotitoli grandi in basso.">Sottotitoli</button>
+        <button class="chip" aria-pressed="false" data-k="vert" data-t="Fai la versione verticale, soggetto al centro.">Formato 9:16</button>
+      </div>
+      <div class="stage"><div class="screen"><img src="img/creator.webp" loading="lazy" alt="Persona al computer mentre monta un video"><div class="cap">Oggi monto parlando</div></div></div>
+      <div class="track" aria-hidden="true"><i></i><i class="gap"></i><i></i><i class="gap"></i><i></i></div>
+      <div class="say" id="say" aria-live="polite">&gt; scrivi la tua richiesta</div>
+    </div>
+  </div>
+  <div class="split">
+    <img src="img/prompt-video.webp" loading="lazy" width="1448" height="1086" alt="Illustrazione: un fumetto di chat che si divide in tre video">
+    <div><h2>Perché imparare così?</h2><p><strong>Il lavoro che fai una volta resta.</strong> Ogni montaggio diventa uno script o un modello. La prossima volta cambi i file e lo lanci di nuovo.</p></div>
+  </div>
+</div></section>
+
+<section><div class="w"><div class="split" style="align-items:start">
+  <div><h2>Oggi</h2><ul class="rows"><li>Tagli le pause una per una.</li><li>Riscrivi i sottotitoli a ogni video.</li><li>Rifai il montaggio per ogni formato.</li></ul></div>
+  <div><h2>Dopo il corso</h2><ul class="rows"><li>Chiedi il taglio e controlli i punti dubbi.</li><li>Generi i sottotitoli e correggi i nomi.</li><li>Produci tre formati dallo stesso progetto.</li></ul></div>
+</div></div></section>
+
+<section class="glow" id="come"><div class="w n"><h2>Come funziona</h2><ol class="steps">
+  <li><b>Prepari l'ambiente</b><span>Installiamo insieme l'assistente, FFmpeg e Remotion.</span></li>
+  <li><b>Pulisci il girato</b><span>Tagli, audio e sottotitoli con richieste scritte.</span></li>
+  <li><b>Componi il video</b><span>Titoli, grafiche e transizioni in Remotion, con anteprima.</span></li>
+  <li><b>Lo trasformi in modello</b><span>Un video, tre formati, pronto per la puntata successiva.</span></li>
+</ol></div></section>
+
+<section class="light"><div class="w n"><h2>Il programma</h2><div class="checks">
+  <div><b>1. Il tuo ambiente</b>Cartelle, assistente, prime richieste.</div>
+  <div><b>2. Tagli e pulizia</b>Pause, audio e formati con FFmpeg.</div>
+  <div><b>3. Sottotitoli</b>Leggibili, a tempo, corretti.</div>
+  <div><b>4. Composizioni</b>Titoli e grafiche con Remotion.</div>
+  <div><b>5. Tre formati</b>9:16, 1:1 e 16:9 da un progetto.</div>
+  <div><b>6. Modelli e controllo</b>Riuso e verifica prima di pubblicare.</div>
+</div></div></section>
+
+<section class="glow" id="prezzi"><div class="w"><h2>Scegli il tuo piano</h2><div class="plans">
+  <article class="plan glass"><h3>Provino</h3><p class="amt">79 €</p><p>Per capire se fa per te.</p><ul><li>Moduli 1, 2 e 3</li><li>1 progetto: reel con sottotitoli</li><li>File del progetto</li></ul><button class="btn buy" data-p="Provino">Prendi Provino</button></article>
+  <article class="plan glass top"><span class="badge">Il corso completo</span><h3>Montaggio</h3><p class="amt">179 €</p><p>Per chi pubblica ogni settimana.</p><ul><li>Tutti i 6 moduli</li><li>3 progetti completi</li><li>Libreria di richieste</li><li>12 mesi di aggiornamenti</li></ul><button class="btn p buy" data-p="Montaggio">Prendi Montaggio</button></article>
+  <article class="plan glass"><h3>Studio</h3><p class="amt">449 €</p><p>Per chi vuole un parere sul proprio lavoro.</p><ul><li>Tutto di Montaggio</li><li>4 sessioni dal vivo</li><li>Revisione di 2 tuoi video</li></ul><button class="btn buy" data-p="Studio">Prendi Studio</button></article>
+</div><p class="note" style="text-align:center">Prezzi IVA inclusa, pagamento unico. Gli strumenti di terzi si pagano a parte.</p></div></section>
+
+<section><div class="w"><h2>Il confronto</h2><div class="scroll" tabindex="0" role="region" aria-label="Tabella di confronto"><table>
+  <thead><tr><td></td><th class="us">Ciak in Chat</th><th>Corso su software classico</th><th>Tutorial gratis</th></tr></thead>
+  <tbody>
+  <tr><th>Come monti</th><td class="us">Descrivi e controlli</td><td>A mano sulla timeline</td><td>Dipende dal video</td></tr>
+  <tr><th>Riuso del lavoro</th><td class="us">Script e modelli</td><td>Preset e template</td><td>Da costruire da solo</td></tr>
+  <tr><th>Ritocco fine a occhio</th><td class="us">Più lento</td><td>Il suo punto forte</td><td>Dipende dal video</td></tr>
+  <tr><th>Percorso</th><td class="us">6 moduli in ordine</td><td>Di solito in ordine</td><td>Lo metti insieme tu</td></tr>
+  <tr><th>Costo</th><td class="us">Da 79 €, più l'assistente</td><td>Corso, più il software</td><td>Gratis</td></tr>
+  </tbody></table></div><p class="hint">Scorri la tabella di lato.</p></div></section>
+
+<section class="light" id="faq"><div class="w n"><h2>Domande frequenti</h2>
+  <details><summary><b aria-hidden="true">?</b>Devo saper programmare?</summary><p>No. Il codice lo scrive l'assistente. Tu impari a chiedere, a leggere l'errore e a controllare il video.</p></details>
+  <details><summary><b aria-hidden="true">?</b>Quali strumenti servono?</summary><p>Un computer, un assistente di programmazione come Claude Code, FFmpeg e Remotion. L'assistente richiede in genere un piano a pagamento del fornitore.</p></details>
+  <details><summary><b aria-hidden="true">?</b>Remotion è gratis?</summary><p>Lo è per singoli e piccole squadre; le aziende più grandi devono comprare una licenza. Controlla le condizioni aggiornate sul sito di Remotion.</p></details>
+  <details><summary><b aria-hidden="true">?</b>Sostituisce Premiere o DaVinci Resolve?</summary><p>No, per il ritocco fine a occhio restano più comodi. Il metodo del corso rende di più sui video che si ripetono.</p></details>
+  <details><summary><b aria-hidden="true">?</b>Posso essere rimborsato?</summary><p>[Condizioni di recesso e rimborso da definire prima della vendita.]</p></details>
+</div></section>
+
+<section class="end glow"><div class="w n"><h2>Il prossimo video, chiedilo in chat.</h2><p>Scegli un piano e parti dal modulo 1.</p><a class="btn p" href="#prezzi">Scegli il tuo piano</a></div></section>
+</main>
+
+<footer><div class="w"><span class="brand"><img src="brand/logo-rifrazione.svg" alt="">Rifrazione Studio</span><span>[Ragione sociale] · [P.IVA] · [Privacy] · [Cookie]</span></div></footer>
+
+<a class="btn p float" id="float" href="#prezzi">Iscriviti</a>
+<dialog class="glass" id="dlg" aria-labelledby="dt"><h3 id="dt"></h3><p>Il pagamento non è ancora collegato. Qui andrà il link al checkout.</p><form method="dialog"><button class="btn p">Chiudi</button></form></dialog>
+
+<script>
+const hero=document.getElementById('hero'),fl=document.getElementById('float'),pr=document.getElementById('prezzi');
+let seen={};const io=new IntersectionObserver(es=>{es.forEach(e=>seen[e.target.id]=e.isIntersecting);fl.classList.toggle('on',!seen.hero&&!seen.prezzi)});io.observe(hero);io.observe(pr);
+document.querySelectorAll('.glass').forEach(g=>g.addEventListener('pointermove',e=>{const r=g.getBoundingClientRect();g.style.setProperty('--x',e.clientX-r.left+'px');g.style.setProperty('--y',e.clientY-r.top+'px')}));
+const demo=document.getElementById('demo'),say=document.getElementById('say');
+demo.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{const on=c.getAttribute('aria-pressed')!=='true';c.setAttribute('aria-pressed',on);demo.classList.toggle(c.dataset.k,on);say.textContent=on?'> '+c.dataset.t:'> annullato: '+c.textContent}));
+const dlg=document.getElementById('dlg');
+document.querySelectorAll('.buy').forEach(b=>b.addEventListener('click',()=>{document.getElementById('dt').textContent='Piano '+b.dataset.p;dlg.showModal()}));
+</script>
+</body></html>
