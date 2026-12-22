@@ -18,10 +18,9 @@
 	},
 	"kv_namespaces": [
 		// Created on first deploy if no id is given.
-		{ "binding": "OAUTH_KV" }
-	],
-	"r2_buckets": [
-		{ "binding": "IMAGES", "bucket_name": "oai-image-images" }
+		{ "binding": "OAUTH_KV" },
+		// Generated images, kept 24 hours. KV instead of R2: no subscription needed.
+		{ "binding": "IMAGES" }
 	],
 	"durable_objects": {
 		"bindings": [{ "name": "VAULT", "class_name": "Vault" }]
@@ -33,8 +32,7 @@
 		"test": {
 			"compatibility_flags": ["nodejs_compat"],
 			"vars": { "PUBLIC_URL": "" },
-			"kv_namespaces": [{ "binding": "OAUTH_KV", "id": "test-oauth-kv" }],
-			"r2_buckets": [{ "binding": "IMAGES", "bucket_name": "oai-image-test" }],
+			"kv_namespaces": [{ "binding": "OAUTH_KV", "id": "test-oauth-kv" }, { "binding": "IMAGES", "id": "test-images-kv" }],
 			"durable_objects": { "bindings": [{ "name": "VAULT", "class_name": "Vault" }] }
 		}
 	}

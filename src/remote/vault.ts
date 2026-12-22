@@ -6,6 +6,7 @@ import type { StoredTokens } from "../auth/store.ts";
 import { type GenerateOptions, type ImageWarning, OaiImage, type SizingReport } from "../client.ts";
 import { AuthRequiredError, type ErrorReport, errorCode, errorReport, OaiImageError, UsageLimitError } from "../errors.ts";
 import { hmacSha256, randomToken, type Sealed, seal, unseal } from "./crypto.ts";
+import { imageStore } from "./kv-images.ts";
 import type { Env } from "./env.ts";
 import { backgroundRefreshAt, MIN_BACKGROUND_GAP_MS, needsRefresh, retryDelay } from "./schedule.ts";
 
@@ -349,7 +350,7 @@ export class Vault extends DurableObject<Env> {
 			const images: StoredImage[] = [];
 			for (const [index, image] of result.images.entries()) {
 				const objectKey = `img/${job.id}/${index + 1}.${image.extension}`;
-				await this.env.IMAGES.put(objectKey, image.bytes, {
+				await imageStore(this.env).put(objectKey, image.bytes, {
 					httpMetadata: { contentType: image.mimeType },
 				});
 				images.push({
@@ -413,7 +414,7 @@ export class Vault extends DurableObject<Env> {
 		const current = await this.ctx.storage.get<Job>(jobKey(job.id));
 		if (!current || current.status !== "working") {
 			// Cancelled while the render finished; drop what it made.
-			for (const image of outcome.images) await this.env.IMAGES.delete(image.key);
+			for (const image of outcome.images) await imageStore(this.env).delete(image.key);
 			return;
 		}
 		await this.#update(job.id, {
@@ -569,14 +570,14 @@ export class Vault extends DurableObject<Env> {
 
 	async #deleteJob(job: Job): Promise<void> {
 		const keys = job.outcome?.images.map(image => image.key) ?? [];
-		if (keys.length > 0) await this.env.IMAGES.delete(keys);
+		if (keys.length > 0) await imageStore(this.env).delete(keys);
 		await this.ctx.storage.delete(jobKey(job.id));
 	}
 
 	async #deleteEverything(): Promise<void> {
 		const jobs = await this.ctx.storage.list<Job>({ prefix: "job:" });
 		const keys = [...jobs.values()].flatMap(job => job.outcome?.images.map(image => image.key) ?? []);
-		for (let i = 0; i < keys.length; i += 1000) await this.env.IMAGES.delete(keys.slice(i, i + 1000));
+		for (let i = 0; i < keys.length; i += 1000) await imageStore(this.env).delete(keys.slice(i, i + 1000));
 		await this.ctx.storage.deleteAlarm();
 		await this.ctx.storage.deleteAll();
 	}

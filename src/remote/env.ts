@@ -7,7 +7,7 @@ export interface Env {
 	/** One Durable Object per sign-in: the encrypted ChatGPT login and its image jobs. */
 	VAULT: DurableObjectNamespace<Vault>;
 	/** Generated images. Objects live under `img/<job id>/`. */
-	IMAGES: R2Bucket;
+	IMAGES: KVNamespace;
 	/** Injected by OAuthProvider. */
 	OAUTH_PROVIDER: OAuthHelpers;
 	/** Public origin, e.g. `https://oai-image.example.workers.dev`. Default: the request's origin. */

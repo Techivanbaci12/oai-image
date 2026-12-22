@@ -21,6 +21,7 @@ import {
 } from "../tool-text.ts";
 import { type Env, type GrantProps, publicOrigin, vaultStub } from "./env.ts";
 import { signedImageUrl } from "./images.ts";
+import { imageStore } from "./kv-images.ts";
 import type { Job, JobRequest, VaultResult } from "./vault.ts";
 
 export const TASKS_EXTENSION = "io.modelcontextprotocol/tasks";
@@ -458,7 +459,7 @@ export async function jobResult(env: Env, origin: string, job: Job): Promise<Cal
 		});
 		blocks.push({ type: "resource_link", uri: url, name: `image-${position + 1}.${image.extension}`, mimeType: image.mimeType });
 		if (image.bytes <= INLINE_MAX_BYTES && inlined + image.bytes <= INLINE_TOTAL_MAX_BYTES) {
-			const object = await env.IMAGES.get(image.key);
+			const object = await imageStore(env).get(image.key);
 			if (object) {
 				blocks.push({ type: "image", data: toBase64(new Uint8Array(await object.arrayBuffer())), mimeType: image.mimeType });
 				inlined += image.bytes;

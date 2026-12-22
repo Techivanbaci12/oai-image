@@ -1,5 +1,6 @@
 import { hmacSha256, safeEqual } from "./crypto.ts";
 import type { Env } from "./env.ts";
+import { imageStore } from "./kv-images.ts";
 
 /** Download links stay valid for as long as the job is kept. */
 export const IMAGE_LINK_TTL_MS = 24 * 60 * 60 * 1000;
@@ -28,7 +29,7 @@ export async function serveImage(request: Request, env: Env): Promise<Response |
 	if (!Number.isInteger(expires) || expires * 1000 < Date.now()) return notFound();
 	const expected = await hmacSha256(secret(env), `${key}|${expires}`);
 	if (!safeEqual(signature, expected)) return notFound();
-	const object = await env.IMAGES.get(key);
+	const object = await imageStore(env).get(key);
 	if (!object) return notFound();
 	const headers = new Headers({
 		"Content-Type": object.httpMetadata?.contentType ?? "application/octet-stream",
